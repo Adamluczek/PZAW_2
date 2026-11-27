@@ -1,106 +1,46 @@
-import { Movie, Music, Book, Section } from "./components";
-import type { IMovie, IMusic, IBook } from "./interfaces/media";
-import data from "./data.json";
 import { useState } from "react";
-const movies: IMovie[] = data.movies;
-const albums: IMusic[] = data.albums;
-const books: IBook[] = data.books;
-//Sotowanie
-let moviesSotedByTitle = movies.toSorted((a, b) =>
-  a.title.localeCompare(b.title),
-);
-let booksSotedByTitle = books.toSorted((a, b) =>
-  a.title.localeCompare(b.title),
-);
-let albumsSotedByTitle = albums.toSorted((a, b) =>
-  a.title.localeCompare(b.title),
-);
 
-let moviesAfter2010 = movies.filter((movie) => movie.yearRelease > 2010);
-let booksSortedByYear = books.toSorted((a, b) => a.yearRelease - b.yearRelease);
-let albumWithMostSongs = albums[0];
+function CharacterForm(){
+  const [nazwaPostaci, setNazwaPostaci] = useState("");
+  const [rasa, setRasa] = useState("wybierzOpcje");
+  const [klasa, setKlasa] = useState("wybierzOpcje");
+  const [poziom, setPoziom] = useState(1);
+  const [opis, setOpis] = useState("");
+  const [czyPostacPubliczna, setCzyPostacPubliczna] = useState(true);
 
-albums.forEach((album) => {
-  if (album.songs.length > albumWithMostSongs.songs.length) {
-    albumWithMostSongs = album;
-  }
-});
+  return(
+    <div>
+      <form>
+        <label htmlFor="postac" >Imię postaci:</label>
+        <input type="text" id="postac" /><br/>
+        <label htmlFor="rasa">Rasa</label>
+        <select id="rasa" value="">
+          <option value="wybierzOpcje">wybierz opcje...</option>
+          <option value="czlowiek">Człowiek</option>
+          <option value="elf">Elf</option>
+          <option value="krasnolud">Krasnolud</option>
+          <option value="ork">Ork</option>
+        </select><br/>
+        <label htmlFor="klasa">Klasa:</label>
+        <select id="klasa" value="">
+          <option value="wybierzOpcje">wybierz opcje...</option>
+          <option value="wojownik">Wojownik</option>
+          <option value="mag">Mag</option>
+          <option value="lucznik">Łucznik</option>
+        </select><br/>
+        <label htmlFor="poziom">Poziom:</label>
+        <input type="number" id="poziom" /><br/>
+        <label htmlFor="opis">Opis:</label>
+        <textarea id="opis"></textarea><br/>
+        <label htmlFor="publiczna">Postać publiczna</label>
+        <input type="checkbox" id="publiczna"  checked/><br/>
+        <input type="submit" value="Stwórz postać" />
+      </form>
+    </div>
+  )
+}
 
 function App() {
-  const [currentTextMovie, changeTextMovie] = useState("");
-  const [currentTextBook, changeTextBook] = useState("");
-  const [currentTextAlbum, changeTextAlbum] = useState("");
-  const filteredMovies = movies.filter((movie) =>
-    movie.title.toLowerCase().includes(currentTextMovie.toLowerCase()),
-  );
-  return (
-    <div className="container">
-      <input
-        type="text"
-        className="form-control"
-        placeholder="Wpisz tytuł"
-        id="movie-search"
-        onChange={(event) => {
-          console.log(event.target.value);
-          changeTextMovie(event.target.value);
-        }}
-      />
-      <Section title="Movies">
-        {filteredMovies.length > 0 ? (
-          filteredMovies.map((movie) => <Movie key={movie.title} {...movie} />)
-        ) : (
-          <p className="w-100 fs-3 fw-bold text-center">
-            Nie znaleziono filmów
-          </p>
-        )}
-      </Section>
-      <input
-        type="text"
-        className="form-control"
-        placeholder="Wpisz tytuł"
-        id="book-search"
-        onChange={(event) => {
-          console.log(event.target.value);
-          changeTextBook(event.target.value);
-        }}
-      />
-      <Section title="Books">
-        {books.map((book) => (
-          <Book key={book.title} {...book} />
-        ))}
-      </Section>
-      <input
-        type="text"
-        className="form-control"
-        placeholder="Wpisz tytuł"
-        id="album-search"
-        onChange={(event) => {
-          console.log(event.target.value);
-          changeTextAlbum(event.target.value);
-        }}
-      />
-      <Section title="Music">
-        {albums.map((album) => (
-          <Music key={album.title} {...album} />
-        ))}
-      </Section>
-
-      <Section title="Movies after 2010">
-        {moviesAfter2010.map((movie) => (
-          <Movie key={movie.title} {...movie} />
-        ))}
-      </Section>
-
-      <Section title="Books sorted by year">
-        {booksSortedByYear.map((book) => (
-          <Book key={book.title} {...book} />
-        ))}
-      </Section>
-
-      <Section title="The album with the most songs">
-        <Music {...albumWithMostSongs} />
-      </Section>
-    </div>
-  );
+  
 }
 export default App;
