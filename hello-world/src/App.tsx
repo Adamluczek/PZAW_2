@@ -1,6 +1,16 @@
-import React, { useState } from "react";
+import React, {useState } from "react";
 
-function CharacterForm(){
+interface Postac {
+  nazwaPostaci : string;
+  klasa : string;
+  rasa : string;
+  poziom : Number;
+  opis : string;
+  czyPostacPubliczna : boolean
+}
+
+
+function CharacterForm({onDodaj}){
   const [nazwaPostaci, ustawNazwaPostaci] = useState("");
   const [rasa, ustawRasa] = useState("wybierzOpcje");
   const [klasa, ustawKlasa] = useState("wybierzOpcje");
@@ -11,9 +21,9 @@ function CharacterForm(){
   function obslugaWyslaniaFormularza(event:React.ChangeEvent){
     event.preventDefault();
     walidacjaDanych()
+
     
   }
-  console.log(poprawnieWypelnioneKontrolki)
   function walidacjaDanych(){
     const nowyObiektPoprawnosci = {...poprawnieWypelnioneKontrolki}
 
@@ -26,6 +36,10 @@ function CharacterForm(){
   poziom >= 1 && poziom <= 100 ? nowyObiektPoprawnosci.poziom = true : nowyObiektPoprawnosci.poziom = false;
     console.log(nowyObiektPoprawnosci)
     ustawPoprawnieWypelnioneKontrolki({...nowyObiektPoprawnosci})
+    const czyWszystkieTrue = Object.values(nowyObiektPoprawnosci).every(wartosc => wartosc === true)
+    if(czyWszystkieTrue){
+      onDodaj({nazwaPostaci, klasa, rasa, poziom, opis, czyPostacPubliczna})
+    }
   }
   return(
     <div>
@@ -54,15 +68,44 @@ function CharacterForm(){
         <label htmlFor="publiczna">Postać publiczna</label>
         <input type="checkbox" id="publiczna" checked={czyPostacPubliczna} onChange={(e) => ustawCzyPostacPubliczna(e.target.checked)}/><br/>
         <input type="submit" value="Stwórz postać" />
+        <input type="button" value="Wyczyść dane" onClick={()=>{
+          ustawCzyPostacPubliczna(true)
+          ustawKlasa("wybierzOpcje")
+          ustawPoziom(1)
+          ustawRasa("wybierzOpcje")
+          ustawNazwaPostaci("")
+          ustawOpis("")
+          ustawPoprawnieWypelnioneKontrolki({"nazwa":true, "rasa": true, "klasa": true, "poziom":true, "opis":true })
+        }} />
       </form>
     </div>
   )
 }
 
 function App() {
+
+  const [listaPostaci, ustawListePostaci] = useState<Postac[]>([])
+  const dodajElement = (noweDane : Postac) => {
+  ustawListePostaci((poprzedniaLista) => [...poprzedniaLista, noweDane]);
+};
+console.log(listaPostaci)
   return(
     <div>
-      <CharacterForm/>
+      <CharacterForm onDodaj={dodajElement}/>
+      {listaPostaci.map((postac, indeks)=>(
+       
+        <div key={indeks}>
+        <h3>Postac : {postac.nazwaPostaci}</h3>
+        <span>Klasa: {postac.klasa}</span>
+        <span>Rasa: {postac.rasa}</span>
+        <span>Poziom: {String(postac.poziom)}</span>
+        <span>Klasa: {postac.klasa}</span>
+        <p>Opis: {postac.opis}</p>
+        <span>{postac.czyPostacPubliczna ? "Publiczna" : "Prywatna"}</span>
+
+      
+        </div>
+      ))}
     </div>
   )
 }
