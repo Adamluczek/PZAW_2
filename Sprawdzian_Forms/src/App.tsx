@@ -1,7 +1,13 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
-
-const initialGuests = [
+interface IGuest{
+  id: number;
+  name: string;
+  email : string;
+  phone : string;
+  ticketType: string
+}
+const initialGuests : IGuest[]= [
   {
     id: 1,
     name: "Anna Kowalska",
@@ -25,6 +31,53 @@ const initialGuests = [
   },
 ];
 
+
+function GuestItem(props : IGuest){
+ const pierwszyInicjal = props.name.slice(0,1)
+ const indeksSpacji = props.name.indexOf(" ")
+ const drugiInicjał = props.name.slice(indeksSpacji + 1, indeksSpacji + 2);
+ const inicjaly = pierwszyInicjal + drugiInicjał;
+
+  return(
+    <article className="list-group-item px-0 py-3">
+
+                  <div className="d-flex align-items-center gap-3">
+
+                    <div className="guest-avatar">
+                      {inicjaly}
+                    </div>
+
+                    <div className="flex-grow-1">
+                      <div className="fw-semibold">
+                        {props.name}
+                      </div>
+                      <div className="small text-secondary">
+                        {props.email}
+                      </div>
+                      <div className="small text-secondary">
+                        {props.phone}
+                      </div>
+                    </div>
+
+                    <div className="text-end">
+                      <span className="badge bg-primary">
+                        {props.ticketType}
+                      </span>
+                      <div className="mt-2">
+                        <button
+                          className="btn btn-sm btn-outline-danger"
+                          type="button"
+                        >
+                          Usuń
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </article>
+  )
+}
 function App() {
   return (
     <>
@@ -173,9 +226,11 @@ function App() {
 
               {/* <!-- GUEST ITEMS --> */}
               <div className="list-group list-group-flush">
-
-                {/* <!-- GUEST 1 --> */}
-                <article className="list-group-item px-0 py-3">
+                {initialGuests.map((guest)=>(
+                  <GuestItem key={guest.id} {...guest}/>
+                ))}
+                
+                {/* <article className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
 
@@ -214,7 +269,6 @@ function App() {
                 </article>
 
 
-                {/* <!-- GUEST 2 --> */}
                 <article className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
@@ -254,7 +308,6 @@ function App() {
                 </article>
 
 
-                {/* <!-- GUEST 3 --> */}
                 <article className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
@@ -291,7 +344,7 @@ function App() {
 
                   </div>
 
-                </article>
+                </article> */}
 
               </div>
 
